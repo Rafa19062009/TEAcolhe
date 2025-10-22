@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Apoio - Autismo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Seção de apoio as crianças</h1>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#" onclick="showPage('autoregulation')">Autoregulação Emocional</a></li>
+                <li><a href="#" onclick="showPage('comunicador')">Comunicador Alternativo</a></li>
+                <li><a href="#" onclick="showPage('jogos')">Jogos Educativos</a></li>
+                <li><a href="#" onclick="showPage('leis')">Leis e Direitos das Pessoas com Autismo (TEA)</a></li>
+            </ul>
+        </nav>
+
+<!-- Adicione dentro da section de autoregulação -->
+<section id="autoregulation" class="page">
+    <h2>Autoregulação Emocional</h2>
+
+    <div style="text-align:center; margin-bottom: 20px;">
+        <label for="tempo">Tempo (segundos): </label>
+        <input type="number" id="tempo" value="30" min="10" max="300">
+    </div>
+
+    <div id="bolha" style="
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background-color: #4fc3f7;
+        margin: 0 auto 20px;
+        animation: none;
+    "></div>
+
+    <div style="text-align:center; margin-bottom: 20px;">
+        <button onclick="iniciarRespiracao()">Iniciar</button>
+        <button onclick="pausarRespiracao()">Pausar</button>
+        <button onclick="pararRespiracao()">Parar</button>
+    </div>
+
+    <button onclick="playRelaxingSounds()">Sons Relaxantes</button>
+    <button onclick="changeLightColor()">Luzes Calmantes</button>
+</section>
+
+
+        <section id="comunicador" class="page">
+            <h2>Comunicador Alternativo</h2>
+            <p>Clique nas opções para se comunicar:</p>
+            <div class="buttons">
+                <button onclick="falar('Estou com fome')">Fome</button>
+                <button onclick="falar('Quero água')">Sede</button>
+                <button onclick="falar('Preciso ir ao banheiro')">Banheiro</button>
+                <button onclick="falar('Estou feliz')">Feliz</button>
+                <button onclick="falar('Estou triste')">Triste</button>
+                <button onclick="falar('Quero brincar, estou entediado')">Entediado</button>
+                <button onclick="falar('Estou com muito frio')">Frio</button>
+                <button onclick="falar('Estou com muito calor')">Calor</button>
+            </div>
+        </section>
+
+        <section id="jogos" class="page">
+            <h2>Escolha qual quer jogar</h2>
+            <div class="buttons">
+                <button onclick="startGame('cores')">Jogo de Cores e Formas</button>
+                <button onclick="startGame('sons')" class="yellow-btn">Jogo de Sons e Músicas</button>
+                <button disabled>Jogo de Emoções</button>
+            </div>
+        </section>
+        
+        <section id="jogo-cores" class="page">
+            <h2>Jogo de Cores e Formas</h2>
+            <p style="text-align:center;">Objetivo: Combinar formas e cores idênticas.</p>
+            <div id="game-board" class="game-board"></div>
+            <div class="buttons">
+                <button onclick="restartGame()">Reiniciar Jogo</button>
+                <button onclick="showPage('jogos')">Voltar</button>
+            </div>
+        </section>
+
+        <section id="jogo-sons" class="page">
+            <h2>JOGO DE SONS E MÚSICAS</h2>
+            <p>OUÇA O SOM E ESCOLHA A IMAGEM CORRESPONDENTE.</p>
+        
+            <div class="sound-controls">
+                <button id="play-sound-btn" class="yellow-btn" onclick="tocarSom()">🔊 OUVIR SOM</button>
+                <button id="pause-sound-btn" class="yellow-btn small-btn" onclick="pausarSom()">⏸️</button>
+            </div>
+        
+            <div style="margin-top: 10px;">
+                <label for="volume" style="font-size: 1.2rem;">VOLUME:</label>
+                <input type="range" id="volume" min="0" max="1" step="0.1" value="0.1" onchange="ajustarVolume(this.value)">
+            </div>
+        
+            <div id="imagens-container" class="buttons" style="margin-top: 30px;"></div>
+        
+            <div class="buttons">
+                <button onclick="showPage('jogos')" class="yellow-btn">🔙 VOLTAR</button>
+                <button onclick="proximoDesafio()" class="yellow-btn">➡️ PRÓXIMO SOM</button>
+            </div>
+        
+            <p id="mensagem-feedback" style="font-size: 1.5rem; color: green; margin-top: 20px;"></p>
+        </section>
+
+    </div>
+
+<section id="leis" class="page leis-container">
+    <h2>📜 Leis e Direitos da Pessoa com Autismo</h2>
+
+    <div class="lei">
+        <h3>1. Lei Berenice Piana — Lei nº 12.764/2012</h3>
+        <p>
+            Reconhece o TEA como deficiência e institui a Política Nacional de Proteção dos Direitos da Pessoa com TEA.
+            Garante acesso à educação, saúde, assistência social, mercado de trabalho e previdência.
+        </p>
+        <ul>
+            <li>Garante diagnóstico precoce, atendimento multiprofissional, terapias, medicamentos e acompanhamento nutricional.</li>
+            <li>A ampliação recente pela Lei nº 15.131/2025 incluiu nutrição adequada e terapia nutricional como direitos legais.</li>
+            <li>Proíbe discriminação, recusa de matrícula e negação de cobertura de plano de saúde, com sanções civis e criminais.</li>
+            <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12764.htm" target="_blank">📎 Ver lei no site do Planalto</a></li>
+        </ul>
+    </div>
+
+    <div class="lei">
+        <h3>2. Lei Brasileira de Inclusão — Lei nº 13.146/2015</h3>
+        <p>
+            Conhecida como Estatuto da Pessoa com Deficiência, assegura inclusão plena, acessibilidade, direitos à educação, habilitação, reabilitação, mercado de trabalho e participação política.
+        </p>
+        <ul>
+            <li>Define atendimentos prioritários e direitos fundamentais.</li>
+            <li>Estabelece atendimento preferencial também ao acompanhante da pessoa com deficiência.</li>
+        </ul>
+    </div>
+
+    <div class="lei">
+        <h3>3. Lei Romeo Mion — Lei nº 13.977/2020</h3>
+        <p>
+            Institui a Carteira de Identificação da Pessoa com TEA (CIPTEA), que garante prioridade no atendimento em serviços públicos e privados (saúde, educação, assistência social).
+        </p>
+    </div>
+
+    <div class="lei">
+        <h3>4. Leis de Transporte</h3>
+        <ul>
+            <li>Direito a transporte interestadual gratuito por ônibus, trem ou barco para autistas e famílias de baixa renda.</li>
+            <li>Desconto de até 80% em passagens aéreas para acompanhantes, mediante atestado (MEDIF) e laudo médico.</li>
+        </ul>
+    </div>
+
+    <div class="lei">
+        <h3>5. Benefício de Prestação Continuada — BPC / LOAS (Lei nº 8.742/1993)</h3>
+        <ul>
+            <li>Um salário mínimo mensal para pessoas com deficiência de famílias com renda per capita até 1/4 do salário mínimo, via CadÚnico.</li>
+            <li>Requerido pelo INSS (site Meu INSS, telefone 135 ou presencialmente).</li>
+            <li>Permite considerar despesas com saúde na avaliação de renda.</li>
+            <li>Decisões negadas podem ser contestadas judicialmente ou administrativamente.</li>
+        </ul>
+    </div>
+
+    <div class="lei">
+        <h3>Outras Leis e Direitos Importantes</h3>
+        <ul>
+            <li>Direito a acompanhante em locais públicos e privados.</li>
+            <li>Ações afirmativas e cotas no mercado de trabalho.</li>
+            <li>Proteção contra abuso ou exploração por tutores ou curadores.</li>
+        </ul>
+    </div>
+
+    <div class="lei">
+        <h3>Direitos dos Responsáveis (Pais ou Cuidadores)</h3>
+        <ul>
+            <li>Jornada reduzida para servidores públicos cuidarem de filhos com deficiência (ex: leis estaduais do Amazonas).</li>
+            <li>Possibilidade de flexibilização do trabalho privado (via negociação ou ação judicial).</li>
+            <li>Ausência justificada para acompanhar consultas médicas.</li>
+            <li>Dedução de despesas médicas no Imposto de Renda para tratamentos não reembolsados.</li>
+        </ul>
+    </div>
+
+    <div class="lei">
+        <h3>Como Exercer Esses Direitos</h3>
+        <ul>
+            <li>Tenha laudos médicos com CID F84.0 e justificativas funcionais.</li>
+            <li>Cadastre-se no CadÚnico (CRAS ou Prefeitura).</li>
+            <li>Solicite benefícios pelo Meu INSS, telefone 135 ou presencialmente.</li>
+            <li>Peça a CIPTEA em secretarias locais.</li>
+            <li>Use a CIPTEA para ter prioridade em atendimentos e transporte.</li>
+            <li>Busque suporte jurídico na Defensoria Pública ou ONGs (ex.: Atipicidades - BA).</li>
+        </ul>
+    </div>
+</section>
+
+
+    <div style="text-align: center; margin-top: 30px;">
+        <a class="button back-button" href="telainicial.html">← Voltar à Página Inicial</a>
+</section>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>

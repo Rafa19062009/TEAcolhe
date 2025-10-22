@@ -1,0 +1,184 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #d9e9f9;
+  color: #1a355e;
+  margin: 0;
+  padding: 0;
+}
+
+.page-title {
+  text-align: center;
+  margin-top: 24px;
+  margin-bottom: 1px;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #1a355e;
+}
+
+/* CENTRALIZA a área principal na tela (vertical e horizontal) */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 120px); /* Ajusta altura descontando o título */
+}
+
+/* GRID dos cards, com centralização horizontal */
+.container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.container > div:nth-child(3) {
+  grid-column: 1 / 3;        /* Faz o terceiro item ocupar as duas colunas */
+  justify-self: center;      /* Centraliza ele dentro da linha */
+}
+
+
+/* Cards bonitinhos */
+.card {
+  min-width: 280px;
+  max-width: 320px;
+  height: 180px;             /* altura fixa, se preferir, ou use min-height */
+  border-radius: 18px;
+  padding: 24px 30px;
+  box-shadow: 0 8px 25px rgb(0 0 0 / 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;       /* centraliza o conteúdo horizontal */
+  cursor: pointer;
+  transition: background-color 0.3s, box-shadow 0.3s;
+  color: #1a355e;
+  margin: 0 auto;
+  background: #a9c8f5;
+}
+
+.card1 { background: #b3d1ff; }
+.card2 { background: #a3c1f7; }
+.card3 { background: #91b0e8; }
+
+
+.back-button {
+  margin-top: 40px;
+  background-color: #4a90e2;
+  color: white;
+  padding: 15px 30px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+}
+.back-button:hover {
+  background-color: #bbb;
+}
+
+.card {
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+  transition: transform 0.2s ease; /* animação suave */
+}
+
+.card:hover {
+  transform: translateY(-3px) scale(1.02); /* sobe levemente e aumenta só um pouquinho */
+}
+@media (max-width: 768px) {
+
+  /* ... a regra .container que você já corrigiu: ... */
+  .container {
+    display: grid;
+      grid-template-columns:repeat 1fr;
+      padding: 15px;
+
+      /* Adicione padding lateral para evitar que os cards colem nas bordas da tela */
+      padding-left: 15px; 
+      padding-right: 15px;
+      max-width: 100%; /* Garante que o container não force um max-width */
+      width: auto;
+   
+  }
+
+  /* 💡 MUDANÇA ESSENCIAL PARA LARGURA PROPORCIONAL: */
+  .card {
+      width: auto;         /* Deixa o card ter a largura que a coluna do grid dá */
+      min-width: 0px;        /* ANULA o min-width do desktop */
+      max-width: 100%;     /* Garante que não ultrapasse a coluna do grid */
+      height: 150px;       /* Mantém a altura fixa, se for o que você deseja */
+      margin: 0;           /* Remove qualquer margin que possa estar sobrando */
+      box-sizing: border-box;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      flex-direction: column;
+      white-space: normal;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      text-align: center; /* Garante que padding e border não causem estouro */
+  }
+
+  /* Ajustar o tamanho dos títulos para não ficarem tão grandes */
+  h1 {
+      font-size: 1.8rem; /* Um pouco menor que o original */
+      margin-bottom: 20px;
+  }
+
+  h2 {
+      font-size: 1.3rem; /* Um pouco menor também */
+      margin-top: 25px;
+      margin-bottom: 10px;
+  }
+
+  /* Ajustar o texto principal */
+  p {
+      font-size: 1rem; /* Tamanho confortável para leitura no celular */
+      line-height: 1.6; /* Aumentar um pouco o espaçamento entre linhas melhora a leitura */
+  }
+
+  /* O body não precisa de alterações, pois as regras de fora já funcionam bem */
+  body {
+      /* Você pode, por exemplo, diminuir o padding geral se achar necessário */
+      padding: 0;
+  }
+}
+/* ESTILO PARA TELAS GRANDES (COMPUTADOR) */
+
+.container-secoes {
+  display: flex;           /* ATIVA O FLEXBOX! */
+  flex-wrap: wrap;         /* Permite que os itens quebrem a linha */
+  justify-content: center; /* Centraliza os botões no container */
+  gap: 20px;               /* Cria um espaço de 20px entre os botões */
+  padding: 20px;           /* Espaçamento interno */
+}
+
+.secao-botao {
+  /* Defina um tamanho para os botões no desktop */
+  width: 250px;           /* Largura fixa para cada botão */
+  height: 150px;          /* Altura fixa para cada botão */
+  
+  /* Seus outros estilos (cor de fundo, borda, etc.) continuam aqui */
+  background-color: #c5d4f3; /* Cor de exemplo baseada na sua imagem */
+  border-radius: 15px;
+  
+  /* Para alinhar o texto dentro do botão */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 10px;
+  color: #36365d; /* Cor de exemplo */
+  font-size: 1.1rem;
+  text-decoration: none; /* Remove sublinhado se for um link */
+}

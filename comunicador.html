@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+  <title>Comunicador Alternativo</title>
+  <style>
+    body {
+      background: #d9e9f9;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #1a355e;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .page-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 800px;
+    }
+    .phrase-btn {
+      background: #4a90e2;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 20px;
+      font-size: 1.1rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 4px 10px rgb(0 0 0 / 0.15);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .phrase-btn:hover {
+      background: #25508c;
+      transform: scale(1.03);
+    }
+    .phrase-btn img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .back-button {
+      margin-top: 30px;
+      background-color: #4a90e2;
+      color: #fff;
+      padding: 14px 36px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 1rem;
+      display: inline-block;
+    }
+    .back-button:hover {
+      background-color: #25508c;
+    }
+    @media (max-width: 768px) {
+
+/* Vamos ajustar o container principal */
+.container {
+    /* Em vez de um padding fixo de 30px, usamos 15px para economizar espaço */
+    padding: 15px;
+
+    /* O max-width continua bom, mas garantimos que a largura não passe de 95% da tela */
+    /* Isso cria pequenas margens laterais no celular */
+    width: 95%; 
+}
+
+/* Ajustar o tamanho dos títulos para não ficarem tão grandes */
+h1 {
+    font-size: 1.8rem; /* Um pouco menor que o original */
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 1.3rem; /* Um pouco menor também */
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+/* Ajustar o texto principal */
+p {
+    font-size: 1rem; /* Tamanho confortável para leitura no celular */
+    line-height: 1.6; /* Aumentar um pouco o espaçamento entre linhas melhora a leitura */
+}
+
+/* O body não precisa de alterações, pois as regras de fora já funcionam bem */
+body {
+    /* Você pode, por exemplo, diminuir o padding geral se achar necessário */
+    padding: 0;
+}
+}
+  </style>
+</head>
+<body>
+  <h1 class="page-title">Comunicador Alternativo</h1>
+  
+  <div class="grid">
+    <button class="phrase-btn" data-text="Estou com fome">
+      <img src="img/food.png" alt="Comida">
+      Estou com fome
+    </button>
+    <button class="phrase-btn" data-text="Estou com sede">
+      <img src="img/agua.png" alt="Água">
+      Estou com sede
+    </button>
+    <button class="phrase-btn" data-text="Quero ir ao banheiro">
+      <img src="img/privada.png" alt="Banheiro">
+      Quero ir ao banheiro
+    </button>
+    <button class="phrase-btn" data-text="Estou feliz">
+      <img src="img/happy.png" alt="Feliz">
+      Estou feliz
+    </button>
+    <button class="phrase-btn" data-text="Estou triste">
+      <img src="img/sad.png" alt="Triste">
+      Estou triste
+    </button>
+    <button class="phrase-btn" data-text="Estou entediado">
+      <img src="img/entediado.png" alt="Entediado">
+      Estou entediado
+    </button>
+    <button class="phrase-btn" data-text="Estou com frio">
+      <img src="img/frio.png" alt="Frio">
+      Estou com frio
+    </button>
+    <button class="phrase-btn" data-text="Estou com calor">
+      <img src="img/hot.png" alt="Calor">
+      Estou com calor
+    </button>
+    <button class="phrase-btn" data-text="Estou com sono">
+      <img src="img/sono.png" alt="sono">
+      Estou com sono
+    </button>
+  </div>
+
+  <a class="back-button" href="crianca.html">← Voltar à Página Inicial</a>
+
+  <script>
+    const buttons = document.querySelectorAll('.phrase-btn');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = btn.getAttribute('data-text');
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'pt-BR';
+        utterance.rate = 1;
+        utterance.pitch = 1;
+        speechSynthesis.speak(utterance);
+      });
+    });
+  </script>
+   <script>
+    function falar(texto) {
+      const utterance = new SpeechSynthesisUtterance(texto);
+      utterance.lang = 'pt-BR';
+      speechSynthesis.speak(utterance);
+    }
+  </script>
+</body>
+</html>

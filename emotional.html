@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+  <title>Autoregulação Emocional</title>
+  <style>
+    /* Seu CSS está ótimo! 
+      Nenhuma mudança é necessária aqui. 
+    */
+    body {
+      background: #d9e9f9;
+      color: #1a355e;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .page-title {
+      margin-top: 32px;
+      margin-bottom: 18px;
+      font-size: 2rem;
+      text-align: center;
+      font-weight: bold;
+      color: #1a355e;
+    }
+    .instructions {
+      font-size: 1rem;
+      color: #1a355e;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .audio-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      justify-content: center;
+    }
+    .audio-button {
+      background: #4a90e2;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 10px 20px;
+      margin: 4px 0;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.2s;
+    }
+    .audio-button.active,
+    .audio-button:hover {
+      background: #25508c;
+    }
+    .back-button {
+      margin-top: 30px;
+      background-color: #4a90e2;
+      color: #fff;
+      padding: 14px 36px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 1rem;
+      border: none;
+      display: inline-block;
+    }
+    .bubble-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+      width: 100%;
+    }
+    .bubble {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, #96ddfa 40%, #60a5fa 100%);
+      border-radius: 50%;
+      box-shadow: 0 4px 20px #74abdd70;
+      margin-bottom: 20px;
+      transition: box-shadow 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Slider minimalista */
+    #volume-slider {
+      width: 120px;
+      appearance: none;
+      height: 5px;
+      border-radius: 5px;
+      background: #c0c0c0;
+      outline: none;
+      cursor: pointer;
+      transition: opacity 0.3s ease;
+      opacity: 0.8;
+    }
+    #volume-slider:hover {
+      opacity: 1;
+    }
+    #volume-slider::-webkit-slider-thumb {
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #4a90e2;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    #volume-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #4a90e2;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    /* Container volume + pausa */
+    #volume-container {
+      display: none;
+      margin-top: 12px;
+      text-align: center;
+    }
+    #volume-container .label {
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      color: #1a355e;
+    }
+    #volume-container .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .pause-audio {
+      background: #b6c4c9;
+      color: #333;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .pause-audio:hover {
+      background: #999;
+    }
+    @media (max-width: 768px) {
+      .container {
+        padding: 15px;
+        width: 95%; 
+      }
+      h1 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+      }
+      h2 {
+        font-size: 1.3rem;
+        margin-top: 25px;
+        margin-bottom: 10px;
+      }
+      p {
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+      body {
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1 class="page-title">Autoregulação Emocional</h1>
+  <div class="instructions">Escolha um som relaxante enquanto regula sua respiração com a bolha:</div>
+  
+  <div class="audio-list">
+    <button class="audio-button" data-audio="sons/rain.mp3">Chuva</button>
+    <button class="audio-button" data-audio="sons/birds.mp3">Passarinho</button>
+    <button class="audio-button" data-audio="sons/fire.mp3">Fogo (lareira)</button>
+    <button class="audio-button" data-audio="sons/wind.mp3">Vento nas folhas</button>
+    <button class="audio-button" data-audio="sons/mar.mp3">Onda do mar</button>
+  </div>
+
+  <div class="bubble-container">
+    <div class="bubble" id="bubble"></div>
+    <div class="instructions" id="instructions">Inspire lentamente…</div>
+
+    <div id="volume-container">
+      <div class="label">Volume:</div>
+      <div class="controls">
+        <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.35">
+        <button class="pause-audio" id="pauseBtn">⏸</button>
+      </div>
+    </div>
+  </div>
+
+  <a class="back-button" href="crianca.html">← Voltar à Página Inicial</a>
+
+  <audio id="relax-audio" loop></audio>
+
+  <script>
+    // Bolha respiração animada
+    const bubble = document.getElementById('bubble');
+    const instructions = document.getElementById('instructions');
+    const duration = 8000;
+
+    function animateBubble() {
+      bubble.animate([
+        { transform: 'scale(1)' },
+        { transform: 'scale(1.45)' },
+        { transform: 'scale(1)' }
+      ], { duration: duration, iterations: Infinity });
+    }
+
+    function breathingTextCycle() {
+      instructions.textContent = "Inspire lentamente…";
+      setTimeout(() => { instructions.textContent = "Expire devagar…"; }, duration / 2);
+    }
+
+    animateBubble();
+    breathingTextCycle();
+    setInterval(breathingTextCycle, duration);
+
+// --- INÍCIO DO CÓDIGO DE ÁUDIO ---
+
+const audio = document.getElementById('relax-audio');
+const audioButtons = document.querySelectorAll('.audio-button');
+const pauseBtn = document.getElementById('pauseBtn');
+const volumeSlider = document.getElementById('volume-slider');
+const volumeContainer = document.getElementById('volume-container');
+
+let currentAudio = "";
+let isPaused = false;
+
+// MUDANÇA 2: Sincroniza o áudio com o valor padrão do slider ao carregar a página
+audio.volume = volumeSlider.value;
+
+// Ativar som
+audioButtons.forEach(btn => {
+  btn.addEventListener('click', function() {
+    // Remove active de todos
+    audioButtons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const src = btn.getAttribute('data-audio');
+
+    if (src !== currentAudio) {
+      audio.pause();
+      audio.currentTime = 0;
+      audio.src = src;
+    }
+
+    // MUDANÇA 3: Removemos as linhas que resetavam o volume
+    // O áudio agora vai usar o volume que já estava definido no slider
+    // audio.volume = 0.35;         <-- REMOVIDA
+    // volumeSlider.value = 0.35;   <-- REMOVIDA
+    
+    audio.play();
+    currentAudio = src;
+    isPaused = false;
+
+    // Mostra o volume + pausa (sempre visível depois de ativar)
+    volumeContainer.style.display = "block";
+    pauseBtn.textContent = "⏸"; // volta ícone de pausado
+  });
+});
+
+// Slider controla volume (isto já estava correto e funciona no celular)
+volumeSlider.addEventListener('input', function() {
+  audio.volume = this.value;
+});
+
+// MUDANÇA 4: (NOVO) Sincroniza o slider se o volume for mudado por fora
+// Isso acontece se o usuário usar os botões de volume FÍSICOS do celular!
+audio.addEventListener('volumechange', function() {
+  volumeSlider.value = audio.volume;
+});
+
+
+// Pausar / resumir
+pauseBtn.addEventListener('click', function() {
+  if (!isPaused) {
+    audio.pause();
+    isPaused = true;
+    pauseBtn.textContent = "▶️"; // muda ícone para indicar pausado
+  } else {
+    audio.play();
+    isPaused = false;
+    pauseBtn.textContent = "⏸"; // volta ícone de pausado
+  }
+});
+
+  </script>
+</body>
+</html>

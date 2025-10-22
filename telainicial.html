@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+  <title>Seleção de Perfil - Site Autismo</title>
+  <style>
+    /* Reset básico */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body, html {
+      height: 100%;
+      background: linear-gradient(135deg, #6b92b9, #a3c4f3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      text-align: center;
+    }
+/* Mantenha o bloco .container como está, mas adicione ou garanta: */
+    .container {
+    background: rgba(0, 0, 50, 0.75);
+    padding: 30px 20px;
+    border-radius: 12px;
+    max-width: 700px;
+    width: 90%;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    
+    /* 💡 Adicione ou verifique se estas regras estão: */
+    height: auto; /* Garante que a altura seja a do conteúdo */
+    align-self: center; /* Garante que o item centralize na tela verticalmente */
+
+    display: flex; 
+    align-items: center;
+    gap: 30px;
+}
+    .imagem-simbolo {
+      flex: 1;
+      max-width: 200px;
+    }
+    .imagem-simbolo img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+    .painel {
+      flex: 1;
+      text-align: left;
+    }
+    .painel h1 {
+      margin-bottom: 25px;
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: 1.2px;
+    }
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    button {
+      background: #4a90e2;
+      border: none;
+      padding: 15px 25px;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(74, 144, 226, 0.6);
+    }
+    button:hover {
+      background: #357ABD;
+      box-shadow: 0 6px 14px rgba(53, 122, 189, 0.8);
+    }
+    /* Responsividade */
+@media(max-width: 600px) {
+      .container {
+        flex-direction: column;
+        
+        /* 💡 MUDANÇA ESSENCIAL 1: Permite que o container encolha. */
+        /* Isso anula qualquer regra que force ele a esticar verticalmente,
+           permitindo que ele seja centralizado. */
+        height: auto; 
+        
+        /* Se você ainda achar o container muito grande, pode reduzir o padding aqui */
+        padding: 30px 15px; /* Ajuste o padding para telas menores */
+      }
+      .painel {
+        text-align: center;
+      }
+      .imagem-simbolo {
+        max-width: 150px;
+        margin-bottom: 20px;
+        /* 💡 MUDANÇA ESSENCIAL 2: Remove a flexibilidade vertical */
+        flex: none; /* Garante que não tente crescer para preencher espaço */
+      }
+      
+      .imagem-simbolo img {
+          /* 💡 MUDANÇA ESSENCIAL 3: Força a imagem a manter sua proporção */
+          object-fit: contain;
+          /* O height: auto já está definido, mas podemos reforçar: */
+          height: auto; 
+      }
+    }
+    
+    /* Mantenha o bloco @media (max-width: 768px) se for o caso,
+       mas certifique-se que o bloco acima seja o principal para celular. */
+    @media (max-width: 768px) {
+        
+        /* ... A regra .container aqui não precisa de height: auto, 
+           mas o .container global precisa. Certifique-se que o .container
+           global não tenha "flex: 1" ou similar. Se o problema persistir, 
+           adicione height: auto; e align-self: center; aqui também. */
+           
+        /* Exemplo de ajuste adicional (se precisar): */
+        .container {
+            align-self: center;
+            height: auto; 
+        }
+
+/* Ajustar o tamanho dos títulos para não ficarem tão grandes */
+h1 {
+    font-size: 1.8rem; /* Um pouco menor que o original */
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 1.3rem; /* Um pouco menor também */
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+/* Ajustar o texto principal */
+p {
+    font-size: 1rem; /* Tamanho confortável para leitura no celular */
+    line-height: 1.6; /* Aumentar um pouco o espaçamento entre linhas melhora a leitura */
+}
+
+
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="imagem-simbolo">
+      <img src="Autismo-fita-removebg-preview.png" alt="Símbolo do Autista" />
+    </div>
+    <div class="painel">
+      <h1>Quem está usando o site?</h1>
+      <div class="btn-group">
+        <button id="perfilAutista">Crianças com TEA</button>
+        <button id="perfilAuxiliar">Auxiliar / Professor</button>
+        <button id="perfilResponsavel">Responsável</button>
+        <!-- NOVO: botão Lugares Calmantes -->
+        <button id="lugaresCalmantes">Espaços Acolhedores</button>
+        <button id = "leisDireito" >Leis e Direitos de Pessoas com Autismo(TEA)</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  function selecionarPerfil(perfil) {
+    localStorage.setItem('perfilUsuario', perfil);
+    if (perfil === 'Pessoa Autista') {
+      location.href = 'crianca.html';
+    } else if (perfil === 'Auxiliar / Professor') {
+      location.href = 'auxiliar.html';
+    } else if (perfil === 'Responsável') {
+      location.href = 'responsavel.html';
+    } else if (perfil === 'Lugares Calmantes') {
+      location.href = 'lugares.html'; // 🚀 Aqui faz o redirecionamento para o mapa
+    }
+   else if (perfil === 'Leis e Direitos de Pessoas com Autismo(TEA)') {
+      location.href = 'leis.html'; 
+    }
+    
+  }
+
+  document.getElementById('perfilAutista').addEventListener('click', () => selecionarPerfil('Pessoa Autista'));
+  document.getElementById('perfilAuxiliar').addEventListener('click', () => selecionarPerfil('Auxiliar / Professor'));
+  document.getElementById('perfilResponsavel').addEventListener('click', () => selecionarPerfil('Responsável'));
+  document.getElementById('lugaresCalmantes').addEventListener('click', () => selecionarPerfil('Lugares Calmantes'));
+  document.getElementById('leisDireito').addEventListener('click', () => selecionarPerfil('Leis e Direitos de Pessoas com Autismo(TEA)'));
+</script>
+
+</body>
+</html>

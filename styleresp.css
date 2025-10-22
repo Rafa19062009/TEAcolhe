@@ -1,0 +1,148 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0; padding: 20px;
+    background: #d9e9f9; /* azul pastel claro */
+    color: #1a355e; /* azul escuro */
+  }
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    border-radius: 18px;
+    padding: 24px 30px;
+    box-shadow: 0 8px 25px rgb(0 0 0 / 0.08);
+    position: relative;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    color: #1a355e;
+    background: #a9c8f5; /* padrão azul pastel */
+  }
+
+  .card:hover {
+    background-color: #7fa7f1;
+    box-shadow: 0 12px 30px rgb(0 0 0 / 0.15);
+  }
+
+  /* Cores específicas dos cards com tons de azul pastel */
+  .card1 { background: #b3d1ff; }
+  .card2 { background: #a3c1f7; }
+  .card3 { background: #91b0e8; }
+  .card4 { background: #7e9ee2; }
+  .card5 { background: #6c8bdc;  }
+  .card6 { background: hsl(225, 60%, 60%);  }
+
+  h2 {
+    margin: 0 0 12px;
+    font-weight: 700;
+  }
+  .subtitle {
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+
+  .page-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: #1a355e;
+  font-weight: bold;
+}
+
+/* Centraliza os cards na vertical também */
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  justify-content: center;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.support-icon {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  width: 60px; /* ou ajuste conforme o tamanho desejado */
+  height: auto;
+  z-index: 10;
+}
+
+ .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .button {
+            background-color: #4a90e2;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+            width: 250px;
+            text-align: center;
+        }
+
+        .button:hover {
+            background-color: #4a90e2;
+        }
+
+        .back-button {
+            margin-top: 40px;
+            background-color: hsl(212, 72%, 59%);
+            color: white;
+        }
+
+        .back-button:hover {
+            background-color: #bbb;
+        }
+        @media (max-width: 768px) {
+
+          /* Vamos ajustar o container principal */
+          .container {
+              /* Em vez de um padding fixo de 30px, usamos 15px para economizar espaço */
+              padding: 15px;
+      
+              /* O max-width continua bom, mas garantimos que a largura não passe de 95% da tela */
+              /* Isso cria pequenas margens laterais no celular */
+              width: 95%; 
+          }
+      
+          /* Ajustar o tamanho dos títulos para não ficarem tão grandes */
+          h1 {
+              font-size: 1.8rem; /* Um pouco menor que o original */
+              margin-bottom: 20px;
+          }
+      
+          h2 {
+              font-size: 1.3rem; /* Um pouco menor também */
+              margin-top: 25px;
+              margin-bottom: 10px;
+          }
+      
+          /* Ajustar o texto principal */
+          p {
+              font-size: 1rem; /* Tamanho confortável para leitura no celular */
+              line-height: 1.6; /* Aumentar um pouco o espaçamento entre linhas melhora a leitura */
+          }
+      
+          /* O body não precisa de alterações, pois as regras de fora já funcionam bem */
+          body {
+              /* Você pode, por exemplo, diminuir o padding geral se achar necessário */
+              padding: 0;
+          }
+      }

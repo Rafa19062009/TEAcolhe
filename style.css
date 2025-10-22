@@ -1,0 +1,343 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f1f7fc;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: #4d88c3;
+    font-weight: 600;
+}
+
+nav {
+    margin-top: 20px;
+    text-align: center;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+nav ul li a {
+    font-size: 1.2rem;
+    color: #4d88c3;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #2e6b9a;
+}
+
+.page {
+    display: none;
+    margin-top: 40px;
+    text-align: center;
+}
+
+button {
+    background-color: #80c3e1;
+    color: #fff;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 10px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #67a3c4;
+}
+
+section h2 {
+    font-size: 2rem;
+    color: #4d88c3;
+    margin-bottom: 20px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+#comunicador .buttons button {
+    font-size: 1.2rem;
+    padding: 12px 25px;
+}
+
+button:focus {
+    outline: none;
+}
+
+button:active {
+    background-color: #4d88c3;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 80px);
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.card {
+    width: 80px;
+    height: 80px;
+    background-color: lightgray;
+    border: 2px solid #999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.card.matched {
+    background-color: lightgreen;
+    pointer-events: none;
+}
+
+.card.flipped {
+    background-color: #fff;
+}
+
+@keyframes respirar {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(2);
+    }
+}
+
+
+
+.yellow-btn {
+    background-color: #fcefb4;
+    color: #333;
+    font-size: 1.5rem;
+    padding: 20px 40px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.yellow-btn:hover {
+    background-color: #f7e88c;
+}
+
+#imagens-container img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border: 4px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+#imagens-container img:hover {
+    transform: scale(1.05);
+    border-color: #4d88c3;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f1f7fc;
+    color: #333;
+    line-height: 1.6;
+    text-transform: uppercase; /* deixa tudo em letra de forma */
+    font-size: 1.2rem;          /* aumenta o tamanho base da fonte */
+}
+
+button {
+    background-color: #80c3e1;
+    color: #fff;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.3rem;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 10px;
+    transition: background-color 0.3s;
+    text-transform: uppercase;
+}
+
+.yellow-btn {
+    background-color: #fcefb4;
+    color: #333;
+    font-size: 1.3rem;
+    padding: 15px 30px;
+    border-radius: 8px;
+    margin: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    text-transform: uppercase;
+}
+
+.yellow-btn:hover {
+    background-color: #f7e88c;
+}
+
+.sound-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.small-btn {
+    padding: 10px 15px;
+    font-size: 1rem;
+    background-color: #fcefb4;
+    color: #333;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+}
+
+.small-btn:hover {
+    background-color: #f7e88c;
+}
+
+.leis-container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+.leis-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.lei {
+    background: #FAF3E0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    line-height: 1.8;
+}
+
+.lei h3 {
+    color: #2b6cb0;
+    margin-bottom: 10px;
+}
+
+.lei ul {
+    padding-left: 20px;
+}
+
+.lei ul li {
+    margin-bottom: 10px;
+}
+
+.lei a {
+    color: #1a73e8;
+    text-decoration: none;
+}
+
+.lei a:hover {
+    text-decoration: underline;
+}
+
+ .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .button {
+            background-color: #4a90e2;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+            width: 250px;
+            text-align: center;
+        }
+
+        .button:hover {
+            background-color: #4a90e2;
+        }
+
+        .back-button {
+            margin-top: 40px;
+            background-color: #4a90e2;
+            color: white;
+        }
+
+        .back-button:hover {
+            background-color: #bbb;
+        }
+        @media (max-width: 768px) {
+
+            /* Vamos ajustar o container principal */
+            .container {
+                /* Em vez de um padding fixo de 30px, usamos 15px para economizar espaço */
+                padding: 15px;
+        
+                /* O max-width continua bom, mas garantimos que a largura não passe de 95% da tela */
+                /* Isso cria pequenas margens laterais no celular */
+                width: 95%; 
+            }
+        
+            /* Ajustar o tamanho dos títulos para não ficarem tão grandes */
+            h1 {
+                font-size: 1.8rem; /* Um pouco menor que o original */
+                margin-bottom: 20px;
+            }
+        
+            h2 {
+                font-size: 1.3rem; /* Um pouco menor também */
+                margin-top: 25px;
+                margin-bottom: 10px;
+            }
+        
+            /* Ajustar o texto principal */
+            p {
+                font-size: 1rem; /* Tamanho confortável para leitura no celular */
+                line-height: 1.6; /* Aumentar um pouco o espaçamento entre linhas melhora a leitura */
+            }
+        
+            /* O body não precisa de alterações, pois as regras de fora já funcionam bem */
+            body {
+                /* Você pode, por exemplo, diminuir o padding geral se achar necessário */
+                padding: 0;
+            }
+        }

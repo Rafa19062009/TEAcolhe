@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<title>Plataforma de Apoio - Autismo</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f1f7fc; color: #2c3e50; }
+  .container { max-width: 700px; margin: 20px auto; padding: 15px; }
+  nav ul { list-style: none; padding: 0; display: flex; gap: 10px; }
+  nav ul li { display: inline; }
+  nav ul li a { text-decoration: none; color: #2980b9; cursor: pointer; }
+  nav ul li a:hover { text-decoration: underline; }
+  section.page { display: none; margin-top: 20px; }
+  section.page.active { display: block; }
+
+  button { padding: 10px 15px; margin: 5px; background: #2980b9; border: none; color: white; border-radius: 5px; cursor: pointer; }
+  button:hover { background: #1f6391; }
+
+  /* Quebra-cabeça */
+  #puzzlePieces img {
+    width: 100px; height: 100px; margin: 5px; cursor: pointer; border: 2px solid transparent; border-radius: 8px;
+  }
+  #puzzlePieces img.correct { border-color: #4d88c3; }
+
+  /* Encaixe de formas */
+  #shapeGame {
+    text-align: center;
+  }
+  .shape-draggable {
+    width: 80px; height: 80px; border-radius: 12px; margin: 0 15px; cursor: grab; display: inline-block;
+  }
+  .shape-circle { background: #80c3e1; border-radius: 50%; }
+  .shape-square { background: #67a3c4; }
+  .shape-triangle {
+    width: 0; height: 0;
+    border-left: 40px solid transparent;
+    border-right: 40px solid transparent;
+    border-bottom: 80px solid #4d88c3;
+    background: none; border-radius: 0;
+  }
+  .drop-zone {
+    width: 100px; height: 100px; border: 3px dashed #4d88c3; border-radius: 12px;
+    display: inline-flex; align-items: center; justify-content: center; margin: 10px;
+  }
+
+  /* Labirinto */
+  #mazeGame { text-align: center; }
+  #mazeCanvas {
+    background-color: #fff; border: 3px solid #4d88c3; border-radius: 12px;
+    margin-top: 15px;
+  }
+  @media (max-width: 768px) {
+
+/* Vamos ajustar o container principal */
+.container {
+    /* Em vez de um padding fixo de 30px, usamos 15px para economizar espaço */
+    padding: 15px;
+
+    /* O max-width continua bom, mas garantimos que a largura não passe de 95% da tela */
+    /* Isso cria pequenas margens laterais no celular */
+    width: 95%; 
+}
+
+/* Ajustar o tamanho dos títulos para não ficarem tão grandes */
+h1 {
+    font-size: 1.8rem; /* Um pouco menor que o original */
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 1.3rem; /* Um pouco menor também */
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+/* Ajustar o texto principal */
+p {
+    font-size: 1rem; /* Tamanho confortável para leitura no celular */
+    line-height: 1.6; /* Aumentar um pouco o espaçamento entre linhas melhora a leitura */
+}
+
+/* O body não precisa de alterações, pois as regras de fora já funcionam bem */
+body {
+    /* Você pode, por exemplo, diminuir o padding geral se achar necessário */
+    padding: 0;
+}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header><h1>Plataforma de Apoio - Autismo</h1></header>
+  <nav>
+    <ul>
+      <li><a onclick="showPage('jogos')">Jogos Educativos</a></li>
+    </ul>
+  </nav>
+
+  <section id="jogos" class="page active">
+    <h2>Jogos Educativos</h2>
+    <button onclick="showGame('puzzleGame')">Quebra-Cabeça Visual Simples</button>
+    <button onclick="showGame('shapeGame')">Encaixe de Formas</button>
+    <button onclick="showGame('mazeGame')">Labirinto Lento e Tranquilo</button>
+  </section>
+
+  <!-- Jogo 3: Quebra-Cabeça -->
+  <section id="puzzleGame" class="page">
+    <h2>Quebra-Cabeça Visual Simples</h2>
+    <p>Monte a imagem clicando na ordem correta:</p>
+    <div id="puzzlePieces"></div>
+    <p id="puzzleStatus"></p>
+    <button onclick="backToGames()">Voltar</button>
+  </section>
+
+  <!-- Jogo 4: Encaixe de Formas -->
+  <section id="shapeGame" class="page">
+    <h2>Encaixe de Formas</h2>
+    <p>Arraste as formas para o lugar correto:</p>
+    <div id="draggables" aria-label="Formas para arrastar">
+      <div draggable="true" id="circle" class="shape-draggable shape-circle" aria-label="Círculo"></div>
+      <div draggable="true" id="square" class="shape-draggable shape-square" aria-label="Quadrado"></div>
+      <div draggable="true" id="triangle" class="shape-draggable shape-triangle" aria-label="Triângulo"></div>
+    </div>
+    <div id="dropZones" aria-label="Áreas para encaixar formas">
+      <div class="drop-zone" data-shape="circle" aria-label="Área para círculo"></div>
+      <div class="drop-zone" data-shape="square" aria-label="Área para quadrado"></div>
+      <div class="drop-zone" data-shape="triangle" aria-label="Área para triângulo"></div>
+    </div>
+    <p id="shapeStatus"></p>
+    <button onclick="backToGames()">Voltar</button>
+  </section>
+
+  <!-- Jogo 7: Labirinto -->
+  <section id="mazeGame" class="page">
+    <h2>Labirinto Lento e Tranquilo</h2>
+    <canvas id="mazeCanvas" width="400" height="400" tabindex="0" aria-label="Labirinto para jogar com setas do teclado"></canvas>
+    <p>Use as setas do teclado para mover o quadrado azul até o objetivo vermelho.</p>
+    <button onclick="backToGames()">Voltar</button>
+  </section>
+</div>
+
+<script>
+// Navegação simples
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function showGame(gameId) {
+  showPage(gameId);
+  if(gameId === 'puzzleGame') initPuzzleGame();
+  else if(gameId === 'shapeGame') initShapeGame();
+  else if(gameId === 'mazeGame') initMazeGame();
+}
+
+function backToGames() {
+  showPage('jogos');
+  resetGames();
+}
+
+// --- Quebra-cabeça ---
+const puzzleImages = [
+  { src: 'https://i.imgur.com/t9aPtHs.png', alt: 'Flor 1' },
+  { src: 'https://i.imgur.com/xPRlf2T.png', alt: 'Flor 2' },
+  { src: 'https://i.imgur.com/LeVSeUx.png', alt: 'Flor 3' },
+  { src: 'https://i.imgur.com/0dqKXDw.png', alt: 'Flor 4' }
+];
+
+let puzzleOrder = [];
+let puzzleCurrentIndex = 0;
+
+function initPuzzleGame() {
+  const container = document.getElementById('puzzlePieces');
+  container.innerHTML = '';
+  puzzleOrder = shuffleArray([...Array(puzzleImages.length).keys()]);
+  puzzleCurrentIndex = 0;
+  document.getElementById('puzzleStatus').textContent = 'Clique nas imagens na ordem correta para montar o quebra-cabeça.';
+  puzzleOrder.forEach(i => {
+    const img = document.createElement('img');
+    img.src = puzzleImages[i].src;
+    img.alt = puzzleImages[i].alt;
+    img.dataset.index = i;
+    img.addEventListener('click', handlePuzzleClick);
+    container.appendChild(img);
+  });
+}
+
+function handlePuzzleClick(e) {
+  const clickedIndex = parseInt(e.target.dataset.index);
+  if(clickedIndex === puzzleCurrentIndex){
+    e.target.classList.add('correct');
+    puzzleCurrentIndex++;
+    document.getElementById('puzzleStatus').textContent = `Você acertou ${puzzleCurrentIndex} de ${puzzleImages.length}!`;
+    if(puzzleCurrentIndex === puzzleImages.length){
+      document.getElementById('puzzleStatus').textContent = 'Parabéns! Quebra-cabeça completo!';
+    }
+  } else {
+    document.getElementById('puzzleStatus').textContent = 'Tente novamente, clique na imagem correta.';
+  }
+}
+
+function shuffleArray(arr){
+  for(let i=arr.length-1; i>0; i--){
+    let j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+  return arr;
+}
+
+// --- Encaixe de formas ---
+let dragSrcEl = null;
+
+function initShapeGame(){
+  const draggables = document.querySelectorAll('.shape-draggable');
+  draggables.forEach(el => {
+    el.style.display = 'inline-block';
+    el.addEventListener('dragstart', handleDragStart);
+    el.addEventListener('dragend', handleDragEnd);
+  });
+  const dropZones = document.querySelectorAll('.drop-zone');
+  dropZones.forEach(zone => {
+    zone.innerHTML = '';
+    zone.addEventListener('dragover', handleDragOver);
+    zone.addEventListener('drop', handleDrop);
+    zone.addEventListener('dragleave', handleDragLeave);
+  });
+  document.getElementById('shapeStatus').textContent = '';
+}
+
+function handleDragStart(e){
+  dragSrcEl = this;
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', this.id);
+  this.style.opacity = '0.5';
+}
+function handleDragEnd(e){
+  this.style.opacity = '1';
+}
+function handleDragOver(e){
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+  this.style.borderColor = '#2e6b9a';
+}
+function handleDragLeave(e){
+  this.style.borderColor = '#4d88c3';
+}
+function handleDrop(e){
+  e.preventDefault();
+  this.style.borderColor = '#4d88c3';
+  const draggedId = e.dataTransfer.getData('text/plain');
+  const draggedEl = document.getElementById(draggedId);
+  const expectedShape = this.getAttribute('data-shape');
+  if(draggedId === expectedShape){
+    this.innerHTML = '';
+    this.appendChild(draggedEl);
+    draggedEl.style.display = 'none';
+    checkShapeGameComplete();
+  } else {
+    document.getElementById('shapeStatus').textContent = 'Forma errada! Tente novamente.';
+  }
+}
+function checkShapeGameComplete(){
+  const dropZones = document.querySelectorAll('.drop-zone');
+  let complete = true;
+  dropZones.forEach(zone=>{
+    if(zone.children.length === 0) complete = false;
+  });
+  if(complete){
+    document.getElementById('shapeStatus').textContent = 'Parabéns! Você encaixou todas as formas!';
+  } else {
+    document.getElementById('shapeStatus').textContent = '';
+  }
+}
+
+// --- Labirinto ---
+const mazeSize = 8;
+const cellSize = 50;
+let mazeCanvas, mazeContext, mazePosition;
+const simpleMaze = [
+  [0,1,0,0,0,1,0,0],
+  [0,1,0,1,0,1,0,1],
+  [0,0,0,1,0,0,0,1],
+  [1,1,0,0,1,1,0,0],
+  [0,0,0,1,0,0,1,0],
+  [0,1,1,1,0,1,0,0],
+  [0,0,0,0,0,1,0,1],
+  [1,1,1,1,0,0,0,0],
+];
+
+function initMazeGame(){
+  mazeCanvas = document.getElementById('mazeCanvas');
+  mazeContext = mazeCanvas.getContext('2d');
+}

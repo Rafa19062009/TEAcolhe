@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<title>Jogos Educativos</title>
+<style>
+body {
+  background: #d9e9f9;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  color: #1a355e;
+  margin: 0; padding: 20px;
+}
+h1.page-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+section {
+  background: #a9c8f5;
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  margin: 0 auto 40px auto; /* Centralizar horizontalmente */
+  max-width: 900px;        /* Limita a largura máxima */
+  width: 100%;            /* Permite reduzir no mobile */
+}
+
+section h2 {
+  text-align: center;
+  border-bottom: 2px solid #4a90e2;
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+}
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+/* ======== Botão Voltar ======== */
+.back-button {
+  position: absolute;
+  top: 20px; 
+  left: 20px;
+  background: #4a90e2;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background-color 0.3s, transform 0.2s;
+}
+.back-button:hover {
+  background-color: #25508c;
+  transform: scale(1.05);
+}
+
+
+/* ======== Jogo da Memória ======== */
+#memory-game {
+  display: grid;
+  grid-template-columns: repeat(4, 80px);
+  gap: 15px;
+  justify-content: center;
+}
+.memory-card {
+  width: 80px; height: 80px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.4s;
+}
+.memory-card.flipped { transform: rotateY(180deg); }
+.card-face {
+  position: absolute;
+  width: 100%; height: 100%;
+  border-radius: 10px;
+  backface-visibility: hidden;
+}
+.card-front {
+  background: white;
+  transform: rotateY(180deg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+}
+.card-back {
+  background: #4a90e2;
+}
+#memory-message { text-align:center; font-weight: bold; min-height: 24px; margin-top: 10px; }
+#restart-memory { display:block; margin:15px auto 0; padding:8px 16px; background:#4a90e2; border:none; color:white; border-radius:6px; }
+
+/* ======== Jogo Sons ======== */
+.sounds-container {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+}
+.sound-btn {
+  padding: 14px 20px;
+  border: none; border-radius: 10px;
+  background: #25508c; color: white;
+  font-size: 1rem; min-width: 80px;
+}
+.sound-btn.active { background: #4a90e2; }
+.control-btns { text-align: center; margin-top: 14px; }
+.control-btns button {
+  background:#4a90e2; color:white; border:none; padding:8px 18px; border-radius:6px; margin:0 5px;
+}
+#sounds-message { text-align:center; font-weight:bold; min-height:24px; margin-top:10px; }
+
+/* ======== Jogo Emoções ======== */
+.emotions-container {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+}
+.emotion-btn {
+  background:#4a90e2; color:white;
+  border:none; border-radius:10px;
+  width:100px; height:100px;
+  font-size:1rem; display:flex; flex-direction:column; justify-content:center; align-items:center;
+}
+.emotion-emoji { font-size:2rem; margin-bottom:5px; }
+
+.back-button {
+  display: inline-block;        /* só do tamanho do texto */
+  background: #4a90e2;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  margin: 0 auto;              /* centraliza horizontalmente */
+  margin-bottom: 20px;
+}
+.back-button:hover {
+  background-color: #25508c;
+}
+.sound-btn {
+  padding: 12px 20px;
+  font-size: 16px;
+  margin: 8px;
+  border: none;
+  border-radius: 8px;
+  background-color: #3b82f6; /* Azul padrão */
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.3s;
+}
+
+.sound-btn:hover,
+.sound-btn.active {
+  background-color: #1e40af; /* Azul escuro */
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.sound-btn:active {
+  transform: scale(0.95);
+}
+section p {
+  font-family: inherit; /* herda a fonte do pai (normalmente o body ou o section) */
+  font-size: 16px;
+  margin-bottom: 16px;
+  color: #333; /* pode ajustar a cor para ficar legível */
+}
+
+/* ======== Jogo da Rotina ======== */
+.routine-item {
+  background-color: #ffffff;
+  border: 2px solid #4a90e2;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  color: #1a355e;
+  cursor: move;
+  width: 180px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  user-select: none;
+}
+.routine-item.dragging {
+  opacity: 0.5;
+}
+
+/* ======== Jogo do Labirinto ======== */
+.maze-cell {
+  width: 32px;
+  height: 32px;
+  background-color: white;
+  border: 2px solid #4a90e2;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  user-select: none;
+}
+.maze-wall {
+  background-color: #1a355e;
+}
+.maze-player {
+  background-color: #60a5fa;
+  font-size: 20px;
+}
+.maze-goal {
+  background-color: #10b981;
+}
+
+/* Controles Mobile Labirinto */
+#maze-controls {
+  display: none; /* Escondido por padrão */
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+  /* Usando grid para posicionar as setas */
+  grid-template-areas:
+    ". up ."
+    "left . right"
+    ". down .";
+  grid-template-columns: 60px 60px 60px;
+  grid-template-rows: auto auto auto;
+  width: 180px; /* 3x60px */
+  margin: 20px auto 0 auto; /* Centralizar e dar espaço */
+}
+.maze-btn {
+  width: 55px; height: 55px;
+  font-size: 24px;
+  border: none;
+  border-radius: 12px;
+  background-color: #4a90e2;
+  color: white;
+  cursor: pointer;
+  user-select: none; /* Evitar seleção de texto no tap */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  transition: background-color 0.2s, transform 0.1s;
+}
+.maze-btn:active {
+  background-color: #25508c;
+  transform: scale(0.95);
+}
+#maze-up { grid-area: up; }
+#maze-down { grid-area: down; }
+#maze-left { grid-area: left; }
+#maze-right { grid-area: right; }
+
+
+@media (max-width: 768px) {
+
+/* Vamos ajustar o container principal */
+.container {
+    padding: 15px;
+    width: 70%; 
+}
+
+/* Ajustar o tamanho dos títulos para não ficarem tão grandes */
+h1 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+h2 {
+    font-size: 1.3rem;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+/* Ajustar o texto principal */
+p {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+body {
+    padding: 0;
+}
+
+/* --- NOSSAS MUDANÇAS PARA MOBILE --- */
+#maze-controls {
+  display: grid; /* Mostra os controles no mobile */
+}
+
+/* Atualiza o texto de instrução do labirinto no mobile */
+#maze-instructions-text {
+  display: none; /* Esconde o texto original "setas do teclado" */
+}
+#maze-instructions-mobile {
+  display: block; /* Mostra o novo texto "use os botões" */
+}
+
+} /* Fim do @media */
+
+/* CSS Adicional: 
+  Esconde a instrução mobile por padrão e mostra a de desktop.
+  O @media acima inverte isso.
+*/
+#maze-instructions-mobile {
+  display: none;
+}
+
+
+</style>
+</head>
+<body>
+  <a href="crianca.html" class="back-button">⬅ Voltar</a>
+
+<h1 class="page-title">Jogos Educativos</h1>
+
+<section>
+  <h2>Jogo da Memória - Cores e Formas</h2>
+  <div id="memory-game"></div>
+  <div id="memory-message"></div>
+  <button id="restart-memory">Reiniciar</button>
+</section>
+
+<section>
+  <h2>Jogo de Sons e Músicas</h2>
+  <p>
+    Tente memorizar e repetir a sequência de sons que será tocada! Clique em <strong>Iniciar Sequência</strong> para começar.
+    Em seguida, pressione os botões <em>Som 1</em>, <em>Som 2</em> e <em>Som 3</em> na mesma ordem que ouviu. Boa sorte!
+  </p>
+  <div class="sounds-container">
+    <button class="sound-btn" data-sound="sound1">Som 1</button>
+    <button class="sound-btn" data-sound="sound2">Som 2</button>
+    <button class="sound-btn" data-sound="sound3">Som 3</button>
+  </div>
+  <div class="control-btns">
+    <button id="startSequence">Iniciar Sequência</button>
+    <button id="resetSequence">Reiniciar</button>
+  </div>
+  <div id="sounds-message"></div>
+</section>
+
+<section>
+  <h2>Jogo de Emoções</h2>
+  <p style="text-align: center;">
+    Observe a carinha e escolha qual emoção ela representa!
+  <div id="emotion-face" style="font-size: 80px; text-align: center; margin: 20px 0;">😊</div>
+  <div id="emotion-options" style="display: flex; justify-content: center; gap: 16px;"></div>
+  <div id="emotion-message" style="text-align: center; margin-top: 15px; font-weight: bold;"></div>
+</section>
+
+<section>
+  <h2>Jogo da Rotina Diária</h2>
+  <p style="text-align: center;">Arraste as etapas da rotina e coloque na ordem correta do jogo. Depois, clique em <strong>Verificar</strong>.</p>
+  <div id="routine-list" class="routine-container" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;"></div>
+  <div style="text-align: center; margin-top: 16px;">
+    <button id="check-routine" style="background:#4a90e2; color:white; padding:10px 24px; border:none; border-radius:8px; font-size:16px; cursor:pointer;">Verificar</button>
+  </div>
+  <div id="routine-message" style="text-align: center; margin-top: 16px; font-weight: bold; font-size: 18px;"></div>
+</section>
+
+
+  <section>
+  <h2>Jogo do Labirinto (12x12)</h2>
+  
+  <p style="text-align:center;" id="maze-instructions">
+    <span id="maze-instructions-text">Use as setas do teclado para mover o personagem até a saída 🏁</span>
+    <span id="maze-instructions-mobile">Use os botões na tela para mover o personagem até a saída 🏁</span>
+  </p>
+
+  <div id="maze-container" style="display: grid; grid-template-columns: repeat(12, 32px); gap: 4px; justify-content: center; margin-top: 20px;"></div>
+
+  <div id="maze-controls">
+    <button class="maze-btn" id="maze-up">⬆️</button>
+    <button class="maze-btn" id="maze-down">⬇️</button>
+    <button class="maze-btn" id="maze-left">⬅️</button>
+    <button class="maze-btn" id="maze-right">➡️</button>
+  </div>
+  
+  <div style="text-align: center; margin-top: 16px;">
+    <button id="restart-maze" style="background:#4a90e2; color:white; padding:10px 24px; border:none; border-radius:8px; font-size:16px; cursor:pointer;">Reiniciar Labirinto</button>
+  </div>
+
+  <div id="maze-message" style="text-align: center; margin-top: 16px; font-weight: bold;"></div>
+</section>
+
+
+
+<script>
+/* ======== Jogo da Memória ======== */
+const shapesData = [
+  {icon:"■", color:"#2563eb"},
+  {icon:"●", color:"#60a5fa"},
+  {icon:"▲", color:"#f59e0b"},
+  {icon:"◆", color:"#10b981"}
+];
+let memoryCards = [];
+const memoryGame = document.getElementById('memory-game');
+const memoryMsg = document.getElementById('memory-message');
+let first=null, second=null, lock=false, matches=0;
+
+function initMemory() {
+  memoryGame.innerHTML=""; memoryMsg.textContent="";
+  matches=0; first=second=null; lock=false;
+
+  memoryCards = [...shapesData, ...shapesData]
+    .sort(()=>Math.random()-0.5);
+
+  memoryCards.forEach(shape=>{
+    const card = document.createElement('div');
+    card.classList.add('memory-card');
+    card.innerHTML = `
+      <div class="card-face card-front" style="color:${shape.color}">${shape.icon}</div>
+      <div class="card-face card-back"></div>`;
+    card.dataset.icon = shape.icon;
+    card.addEventListener('click', ()=>flip(card));
+    memoryGame.appendChild(card);
+  });
+}
+function flip(card) {
+  if(lock || card===first || card.classList.contains('matched')) return;
+  card.classList.add('flipped');
+  if(!first) { first = card; return; }
+  second = card; checkMatch();
+}
+function checkMatch() {
+  if(first.dataset.icon === second.dataset.icon) {
+    first.classList.add('matched');
+    second.classList.add('matched');
+    matches++;
+    memoryMsg.textContent="Par encontrado!";
+    resetFlip();
+    if(matches === shapesData.length) memoryMsg.textContent="🎉 Vitória! Todos os pares encontrados!";
+  } else {
+    lock=true;
+    setTimeout(()=>{
+      first.classList.remove('flipped');
+      second.classList.remove('flipped');
+      resetFlip();
+      memoryMsg.textContent="Tente novamente!";
+    },1000);
+  }
+}
+function resetFlip(){ [first,second]=[null,null]; lock=false; }
+document.getElementById('restart-memory').onclick = initMemory;
+initMemory();
+
+/* ======== Jogo Sons ======== */
+const soundFreqs = { sound1: 329.63, sound2: 392.0, sound3: 440.0 };
+let seq = [], userSeq = [], playing = false;
+const soundBtns = document.querySelectorAll('.sound-btn');
+const soundsMsg = document.getElementById('sounds-message');
+
+let audioCtx = null;
+
+// Inicializa o contexto de áudio após o primeiro toque
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    // Pequeno som inicial para "desbloquear" o áudio no celular
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    gain.gain.value = 0;
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.01);
+    console.log("🔊 Áudio desbloqueado!");
+  }
+}
+
+function playBeep(freq, dur = 400) {
+  if (!audioCtx) return; // Garante que o áudio foi desbloqueado
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'sine';
+  osc.frequency.value = freq;
+  gain.gain.value = 0.2;
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + dur / 1000);
+}
+
+function generateSeq(len = 4) {
+  const keys = Object.keys(soundFreqs);
+  return Array.from({ length: len }, () => keys[Math.floor(Math.random() * keys.length)]);
+}
+
+function playSeq(s, i = 0) {
+  if (i >= s.length) {
+    playing = false;
+    soundsMsg.textContent = "Sua vez!";
+    toggleBtns(true);
+    return;
+  }
+  playing = true;
+  toggleBtns(false);
+  let id = s[i],
+    btn = document.querySelector(`.sound-btn[data-sound="${id}"]`);
+  btn.classList.add("active");
+  playBeep(soundFreqs[id]);
+  setTimeout(() => {
+    btn.classList.remove("active");
+    setTimeout(() => playSeq(s, i + 1), 300);
+  }, 500);
+}
+
+function toggleBtns(enable) {
+  soundBtns.forEach((b) => (b.disabled = !enable));
+}
+
+// 👉 Desbloqueia áudio no primeiro toque
+document.addEventListener("click", initAudio, { once: true });
+document.addEventListener("touchstart", initAudio, { once: true });
+
+document.getElementById("startSequence").onclick = () => {
+  if (playing) return;
+  seq = generateSeq(4);
+  userSeq = [];
+  soundsMsg.textContent = "Observe a sequência...";
+  playSeq(seq);
+};
+
+document.getElementById("resetSequence").onclick = () => {
+  seq = [];
+  userSeq = [];
+  toggleBtns(false);
+  soundsMsg.textContent = "Reiniciado.";
+};
+
+soundBtns.forEach((b) => {
+  b.onclick = () => {
+    if (playing) return;
+    let id = b.dataset.sound;
+    playBeep(soundFreqs[id]);
+    userSeq.push(id);
+    let pos = userSeq.length - 1;
+    if (userSeq[pos] !== seq[pos]) {
+      soundsMsg.textContent = "❌ Errou!";
+      toggleBtns(false);
+      return;
+    }
+    if (userSeq.length === seq.length) {
+      soundsMsg.textContent = "🎉 Acertou toda a sequência!";
+      toggleBtns(false);
+    }
+  };
+});
+
+toggleBtns(false);
+/* ======== Jogo Emoções ======== */
+const emotions = [
+  { emoji: "😊", label: "FELIZ" },
+  { emoji: "😢", label: "TRISTE" },
+  { emoji: "😠", label: "BRAVO" },
+  { emoji: "😨", label: "MEDO" },
+  { emoji: "😲", label: "SURPRESO" }
+];
+const faceDiv = document.getElementById('emotion-face');
+const optionsDiv = document.getElementById('emotion-options');
+const messageDiv = document.getElementById('emotion-message');
+let currentEmotion = null;
+
+function shuffleArray(arr) {
+  return arr.sort(() => Math.random() - 0.5);
+}
+function newRound() {
+  messageDiv.textContent = "";
+  optionsDiv.innerHTML = "";
+  currentEmotion = emotions[Math.floor(Math.random() * emotions.length)];
+  faceDiv.textContent = currentEmotion.emoji;
+  const wrongOptions = emotions.filter(e => e.label !== currentEmotion.label);
+  const chosenWrong = shuffleArray(wrongOptions).slice(0, 2);
+  const choices = shuffleArray([currentEmotion, ...chosenWrong]);
+  choices.forEach(choice => {
+    const btn = document.createElement('button');
+    btn.textContent = choice.label;
+    btn.style.padding = '12px 20px';
+    btn.style.fontSize = '18px';
+    btn.style.border = 'none';
+    btn.style.borderRadius = '8px';
+    btn.style.cursor = 'pointer';
+    btn.style.backgroundColor = '#3b82f6';
+    btn.style.color = 'white';
+    btn.style.transition = 'background-color 0.3s';
+    btn.onmouseenter = () => btn.style.backgroundColor = '#1e40af';
+    btn.onmouseleave = () => btn.style.backgroundColor = '#3b82f6';
+    btn.addEventListener('click', () => checkAnswer(choice));
+    optionsDiv.appendChild(btn);
+  });
+}
+function checkAnswer(choice) {
+  if(choice.label === currentEmotion.label) {
+    messageDiv.textContent = "🎉 Acertou! Parabéns!";
+    messageDiv.style.color = "green";
+  } else {
+    messageDiv.textContent = "❌ Errou! Tente novamente!";
+    messageDiv.style.color = "red";
+  }
+  setTimeout(newRound, 1500);
+}
+newRound();
+
+/* ======== Jogo da Rotina (CORRIGIDO) ======== */
+const routineSteps = [
+  { icon: "🛏️", label: "Acordar" },
+  { icon: "🪥", label: "Escovar os dentes" },
+  { icon: "🍞", label: "Tomar café da manhã" },
+  { icon: "👕", label: "Vestir-se" },
+  { icon: "🏫", label: "Ir à escola" },
+  { icon: "🍽️", label: "Almoçar" },
+  { icon: "🚿", label: "Tomar banho" },
+  { icon: "😴", label: "Dormir" }
+];
+
+const correctOrder = routineSteps.map(step => step.label);
+const routineList = document.getElementById('routine-list');
+const routineMsg = document.getElementById('routine-message');
+
+let draggedItem = null;
+
+function initRoutineGame() {
+  routineList.innerHTML = "";
+  routineMsg.textContent = "";
+
+  const shuffled = [...routineSteps].sort(() => Math.random() - 0.5);
+
+  shuffled.forEach(step => {
+    const div = document.createElement('div');
+    div.classList.add('routine-item');
+    div.setAttribute('draggable', 'true');
+    div.innerHTML = `<div style="font-size: 28px;">${step.icon}</div><div>${step.label}</div>`;
+
+    // --- Eventos de Arrastar (Desktop) ---
+    div.addEventListener('dragstart', () => {
+      draggedItem = div;
+      div.classList.add('dragging');
+    });
+
+    div.addEventListener('dragend', () => {
+      draggedItem = null;
+      div.classList.remove('dragging');
+    });
+
+    div.addEventListener('dragover', (e) => e.preventDefault());
+
+    div.addEventListener('drop', (e) => {
+      e.preventDefault();
+      if (draggedItem && draggedItem !== div) {
+        const allItems = [...routineList.children];
+        const draggedIndex = allItems.indexOf(draggedItem);
+        const targetIndex = allItems.indexOf(div);
+
+        if (draggedIndex < targetIndex) {
+          routineList.insertBefore(draggedItem, div.nextSibling);
+        } else {
+          routineList.insertBefore(draggedItem, div);
+        }
+      }
+    });
+
+    // --- Eventos de Toque (Mobile) - CORRIGIDO ---
+    // Removido o objeto { passive: true } para máxima compatibilidade
+    div.addEventListener('touchstart', (e) => {
+      draggedItem = div;
+      div.classList.add('dragging');
+    });
+
+    routineList.appendChild(div);
+  }); // Fim do loop forEach
+
+  // Listeners de toque no container (para mobile) - CORRIGIDO
+  
+  // Removido o objeto { passive: false }
+  routineList.addEventListener('touchmove', (e) => {
+    if (!draggedItem) return;
+    
+    // Prevenir o scroll da página ENQUANTO arrasta
+    e.preventDefault(); 
+
+    const touch = e.touches[0];
+    // Encontra o elemento debaixo do dedo
+    const targetElement = document.elementFromPoint(touch.clientX, touch.clientY);
+    // Pega o '.routine-item' mais próximo
+    const dropTarget = targetElement ? targetElement.closest('.routine-item') : null;
+
+    if (dropTarget && dropTarget !== draggedItem && routineList.contains(dropTarget)) {
+      // Mesma lógica do evento 'drop'
+      const allItems = [...routineList.children];
+      const draggedIndex = allItems.indexOf(draggedItem);
+      const targetIndex = allItems.indexOf(dropTarget);
+
+      if (draggedIndex < targetIndex) {
+        routineList.insertBefore(draggedItem, dropTarget.nextSibling);
+      } else {
+        routineList.insertBefore(draggedItem, dropTarget); // Reordena
+      }
+    }
+  });
+
+  // Limpa ao soltar o dedo
+  const stopDrag = () => {
+    if (draggedItem) {
+      draggedItem.classList.remove('dragging');
+    }
+    draggedItem = null;
+  };
+  routineList.addEventListener('touchend', stopDrag);
+  routineList.addEventListener('touchcancel', stopDrag); // Caso o toque seja interrompido
+}
+
+document.getElementById('check-routine').addEventListener('click', () => {
+  const currentLabels = [...routineList.children].map(item => item.innerText.trim().split('\n')[1]);
+
+  if (JSON.stringify(currentLabels) === JSON.stringify(correctOrder)) {
+    routineMsg.textContent = "🎉 Muito bem! Você organizou tudo corretamente!";
+    routineMsg.style.color = "green";
+  } else {
+    routineMsg.textContent = "❌ Ainda não está certo. Tente novamente!";
+    routineMsg.style.color = "red";
+  }
+});
+
+initRoutineGame(); // Inicia o jogo da rotina
+
+/* ======== Jogo do Labirinto (CORRIGIDO) ======== */
+const mazeContainer = document.getElementById("maze-container");
+const mazeMsg = document.getElementById("maze-message");
+
+const mazeLayout = [
+  [0,1,1,1,1,1,1,1,1,1,1,1],
+  [0,0,0,1,0,0,0,1,0,0,0,1],
+  [1,1,0,1,0,1,0,1,0,1,0,1],
+  [1,0,0,0,0,1,0,0,0,1,0,1],
+  [1,0,1,1,0,1,1,1,0,1,0,1],
+  [1.0,1,0,0,0,0,1,0,1,0,1],
+  [1,0,1,0,1,1,0,1,0,1,1,1],
+  [1,0,0,0,1,0,0,0,0,0,0,1],
+  [1,1,1,0,1,0,1,1,1,1,0,1],
+  [1,0,0,0,1,0,0,0,0,1,0,1],
+  [1,0,1,1,1,1,1,1,0,1,0,1],
+  [1,0,0,0,0,0,0,1,0,0,0,0]
+];
+const playerStart = { x: 0, y: 0 };
+const goalPos = { x: 11, y: 11 };
+let playerPos = { ...playerStart };
+
+function renderMaze12() {
+  mazeContainer.innerHTML = "";
+  for (let y = 0; y < mazeLayout.length; y++) {
+    for (let x = 0; x < mazeLayout[0].length; x++) {
+      const cell = document.createElement("div");
+      cell.classList.add("maze-cell");
+
+      if (mazeLayout[y][x] === 1) cell.classList.add("maze-wall");
+      if (x === playerPos.x && y === playerPos.y) {
+        cell.classList.add("maze-player");
+        cell.textContent = "🧒";
+      } else if (x === goalPos.x && y === goalPos.y) {
+        cell.classList.add("maze-goal");
+        cell.textContent = "🏁";
+      }
+      mazeContainer.appendChild(cell);
+    }
+  }
+}
+
+function movePlayerMaze(dx, dy) {
+  const newX = playerPos.x + dx;
+  const newY = playerPos.y + dy;
+
+  if (
+    newX >= 0 && newX < mazeLayout[0].length &&
+    newY >= 0 && newY < mazeLayout.length &&
+    mazeLayout[newY][newX] === 0
+  ) {
+    playerPos = { x: newX, y: newY };
+    renderMaze12();
+    checkVictoryMaze();
+  }
+}
+
+function checkVictoryMaze() {
+  if (playerPos.x === goalPos.x && playerPos.y === goalPos.y) {
+    mazeMsg.textContent = "🎉 Parabéns! Você chegou à saída do labirinto!";
+    mazeMsg.style.color = "green";
+    document.removeEventListener("keydown", handleKeyMaze);
+  }
+}
+
+function handleKeyMaze(e) {
+  switch (e.key) {
+    case "ArrowUp": movePlayerMaze(0, -1); break;
+    case "ArrowDown": movePlayerMaze(0, 1); break;
+    case "ArrowLeft": movePlayerMaze(-1, 0); break;
+    case "ArrowRight": movePlayerMaze(1, 0); break;
+  }
+}
+
+document.addEventListener("keydown", handleKeyMaze);
+renderMaze12();
+
+function restartMaze() {
+  playerPos = { ...playerStart };
+  mazeMsg.textContent = "";
+  renderMaze12();
+  document.addEventListener("keydown", handleKeyMaze);
+}
+
+document.getElementById('restart-maze').addEventListener('click', restartMaze);
+
+/* ======== Controles Mobile Labirinto ======== */
+// Adiciona os cliques nos botões de seta
+document.getElementById('maze-up').addEventListener('click', () => movePlayerMaze(0, -1));
+document.getElementById('maze-down').addEventListener('click', () => movePlayerMaze(0, 1));
+document.getElementById('maze-left').addEventListener('click', () => movePlayerMaze(-1, 0));
+document.getElementById('maze-right').addEventListener('click', () => movePlayerMaze(1, 0));
+
+</script>
+</body>
+</html>

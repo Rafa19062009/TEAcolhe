@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+  <title>Lugares Calmantes</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+<style>
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  background: #d9e9f9; /* azul pastel claro */
+  color: hsl(225, 60%, 60%);;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+
+
+/* 🔹 Painel superior centralizado */
+.container {
+  background: #a9c8f5;
+  border-radius: 20px;
+  padding: 100px;
+  max-width: 2000px;
+  width: 100%;
+  margin: 70px auto 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  z-index: 100;
+}
+
+
+
+header {
+  background: hsl(212, 72%, 59%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.6rem;
+  text-align: center;
+  padding: 16px;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+
+  margin-bottom: 25px; /* 🔹 espaço extra entre o título e o container de baixo */
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #f0f5ff;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+.controls .row {
+  display: grid;
+  gap: 6px;
+}
+
+label { font-size: 1.0 rem; color: #1a355e; }
+select, button {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #cddff8;
+  background: #fff;
+  font-size: 0.95rem;
+}
+
+button {
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.2s, box-shadow 0.3s;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(0.95);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.filters {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.filters label {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* 🔹 Mapa agora ocupa toda a parte de baixo */
+#map {
+  flex: 1;
+  width: 100%;
+  border-radius: 0;
+}
+
+/* 🔹 Painel de status colado no container */
+.status {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  color: #375b8f;
+  text-align: center;
+}
+
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+
+    .back-button {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: hsl(212, 72%, 59%);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: background 0.3s ease;
+    }
+
+    .back-button:hover {
+      background: #5c7ac7;
+    }
+
+@media (max-width: 768px) {
+
+/* 💡 ESSENCIAL 1: Ajusta o contêiner para telas pequenas */
+/* Remove padding excessivo e usa a largura total */
+.container {
+    /* O container principal neste arquivo é desnecessário.
+       Não há um elemento HTML com a classe .container no HTML fornecido.
+       Se houvesse, você faria: */
+    padding: 20px 10px; /* Padding menor */
+    margin: 20px auto;  /* Margem menor */
+    max-width: 100%;
+    width: 96%;
+}
+
+/* 💡 ESSENCIAL 2: Altera o GRID de 3 colunas para 1 coluna */
+.controls {
+    /* Muda de 1fr 1fr auto (desktop) para 1fr (celular) */
+    grid-template-columns: 1fr; 
+    gap: 15px; /* Aumenta o espaço entre os elementos empilhados */
+    padding: 15px;
+}
+
+/* O elemento .row não precisa de grid, mas vamos garantir que ele ocupe 100% */
+.controls .row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* 💡 ESSENCIAL 3: Acomoda os filtros em uma nova linha */
+.filters {
+    /* Força a ocupar a única coluna do grid */
+    grid-column: 1 / 1; 
+    /* Altera o layout interno de flex para wrap (envelopar) para que os checkboxes quebrem a linha */
+    flex-wrap: wrap; 
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.filters strong {
+    width: 100%; /* Força o título "Filtros:" a ocupar uma linha inteira */
+    margin-bottom: 5px;
+}
+
+/* Ajusta o Botão de Voltar para não sobrepor o conteúdo */
+.back-button {
+    position: static; /* Deixa de ser fixo */
+    margin: 10px 0 20px 0; /* Adiciona margem acima/abaixo */
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+/* Centraliza o header (título) */
+header {
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+/* Garante que o body tenha algum padding lateral no celular */
+body {
+    padding: 10px; 
+}
+
+/* Ajusta o tamanho da fonte do status */
+.status {
+    font-size: 1rem;
+}
+}
+
+</style>
+
+</head>
+<body>
+      <!-- 🔹 Botão de Voltar -->
+  <button class="back-button" onclick="history.back()">← Voltar à Página Inicial</button>
+
+  <header>    Espaços Acolhedores    </header>
+
+  <section class="controls">
+    <div class="row">
+      <label for="uf">Estado (UF)</label>
+      <select id="uf"><option value="">Selecione o Estado...</option></select>
+    </div>
+    <div class="row">
+      <label for="city">Cidade</label>
+      <select id="city" disabled><option value="">Selecione a Cidade...</option></select>
+    </div>
+    <div class="row">
+      <button id="btnBuscar" disabled>Buscar lugares</button>
+    </div>
+    <div class="filters">
+      <strong>Filtros:</strong>
+      <label><input type="checkbox" id="f_support" checked> Centros de Apoio TEA</label>
+      <label><input type="checkbox" id="f_parks" checked> Parques</label>
+      <label><input type="checkbox" id="f_gardens" checked> Jardins</label>
+      <label><input type="checkbox" id="f_reserves" checked> Reservas</label>
+      <label><input type="checkbox" id="f_libraries" checked> Bibliotecas</label>
+    </div>
+  </section>
+
+  <div class="status" id="status">Selecione estado e cidade, depois clique em “Buscar lugares”.</div>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // Util: marcadores coloridos simples
+    function coloredMarker(color) {
+      // usa o default icon; para cores diferentes, trocar por libraries de ícones
+      return new L.Icon.Default(); // simples e sem dor de cabeça
+    }
+
+    const $uf = document.getElementById('uf');
+    const $city = document.getElementById('city');
+    const $btn = document.getElementById('btnBuscar');
+    const $status = document.getElementById('status');
+
+    // 1) Carregar UFs (IBGE)
+    fetch('https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome')
+      .then(r => r.json())
+      .then(estados => {
+        estados.forEach(e => {
+          const opt = document.createElement('option');
+          opt.value = e.sigla; opt.textContent = `${e.nome} (${e.sigla})`;
+          $uf.appendChild(opt);
+        });
+      });
+
+    // 2) Quando escolher UF, carregar cidades (IBGE)
+    $uf.addEventListener('change', () => {
+      $city.innerHTML = '<option value="">Carregando cidades...</option>';
+      $city.disabled = true; $btn.disabled = true;
+      if (!$uf.value) { $city.innerHTML = '<option value="">Selecione o estado</option>'; return; }
+
+      fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${$uf.value}/municipios?orderBy=nome`)
+        .then(r => r.json())
+        .then(cidades => {
+          $city.innerHTML = '<option value="">Selecione...</option>';
+          cidades.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c.nome; opt.textContent = c.nome;
+            $city.appendChild(opt);
+          });
+          $city.disabled = false;
+        });
+    });
+
+    $city.addEventListener('change', () => {
+      $btn.disabled = !$city.value;
+    });
+
+    // 3) Inicializar mapa
+    const map = L.map('map', { zoomControl: true }).setView([-14.235, -51.925], 4); // Brasil
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    let markersLayer = L.layerGroup().addTo(map);
+
+    // 4) Buscar cidade (Nominatim) e depois lugares (Overpass)
+    $btn.addEventListener('click', async () => {
+      if (!$uf.value || !$city.value) return;
+
+      const query = `${$city.value}, ${$uf.value}, Brasil`;
+      $status.textContent = `Buscando localização de "${query}"...`;
+      markersLayer.clearLayers();
+
+      // Nominatim: geocodifica
+      const geoUrl = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(query)}`;
+      const geoResp = await fetch(geoUrl, {
+        headers: {
+          'Accept-Language': 'pt-BR',
+          'User-Agent': 'Projeto-TEA/1.0 (contato-email@exemplo.com)'
+        }
+      });
+      const geoData = await geoResp.json();
+      if (!geoData.length) {
+        $status.textContent = 'Cidade não encontrada no Nominatim.';
+        return;
+      }
+
+      const { lat, lon, boundingbox } = geoData[0]; // [sul, norte, oeste, leste]
+      const south = parseFloat(boundingbox[0]);
+      const north = parseFloat(boundingbox[1]);
+      const west  = parseFloat(boundingbox[2]);
+      const east  = parseFloat(boundingbox[3]);
+
+      // Ajusta mapa
+      map.fitBounds([[south, west], [north, east]]);
+
+      // Monta filtros escolhidos
+      const wantParks = document.getElementById('f_parks').checked;
+      const wantGardens = document.getElementById('f_gardens').checked;
+      const wantReserves = document.getElementById('f_reserves').checked;
+      const wantLibraries = document.getElementById('f_libraries').checked;
+      const wantSupport = document.getElementById('f_support').checked;
+
+
+      const haveAny = wantParks || wantGardens || wantReserves || wantLibraries;
+      if (!haveAny) {
+        $status.textContent = 'Selecione pelo menos um tipo de lugar nos filtros.';
+        return;
+      }
+
+      $status.textContent = 'Buscando lugares calmantes (Overpass)...';
+
+      function overpassBlock(tagKey, tagVal) {
+        return `
+node["${tagKey}"="${tagVal}"](${south},${west},${north},${east});
+way["${tagKey}"="${tagVal}"](${south},${west},${north},${east});
+relation["${tagKey}"="${tagVal}"](${south},${west},${north},${east});`;
+      }
+
+      let blocks = '';
+      if (wantLibraries) blocks += overpassBlock('amenity','library');
+      if (wantParks)     blocks += overpassBlock('leisure','park');
+      if (wantGardens)   blocks += overpassBlock('leisure','garden');
+      if (wantReserves)  blocks += overpassBlock('leisure','nature_reserve');
+      if (wantSupport)   blocks += overpassBlock('social_facility','therapy');
+
+
+      const overpassQuery = `
+[out:json][timeout:25];
+(
+  ${blocks}
+);
+out center 60;`;
+
+      // Overpass: interpreter (POST)
+      const overpassResp = await fetch('https://overpass-api.de/api/interpreter', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain; charset=UTF-8',
+          'User-Agent': 'Projeto-TEA/1.0 (contato-email@exemplo.com)'
+        },
+        body: overpassQuery
+      }).catch(() => null);
+
+      if (!overpassResp || !overpassResp.ok) {
+        $status.textContent = 'Falha ao consultar Overpass (tente novamente em alguns segundos).';
+        return;
+      }
+
+      const overpassData = await overpassResp.json();
+      const elements = overpassData.elements || [];
+      let count = 0;
+
+      elements.forEach(el => {
+        let latLng = null;
+        if (el.type === 'node') {
+          latLng = [el.lat, el.lon];
+        } else if (el.center) {
+          latLng = [el.center.lat, el.center.lon];
+        }
+        if (!latLng) return;
+
+        const name = el.tags && (el.tags.name || el.tags['name:pt'] || el.tags['name:en']);
+        const cat =
+          el.tags?.amenity === 'library' ? 'Biblioteca' :
+          el.tags?.leisure === 'park' ? 'Parque' :
+          el.tags?.leisure === 'garden' ? 'Jardim' :
+          el.tags?.leisure === 'nature_reserve' ? 'Reserva' :
+          el.tags?.social_facility === 'therapy' ? 'Centro de Apoio TEA' :
+          'Lugar';
+
+
+
+        const popup = `
+          <div style="min-width:180px">
+            <strong>${name || cat}</strong><br/>
+            <small>${cat}</small><br/>
+            <a target="_blank" rel="noopener"
+               href="https://www.openstreetmap.org/?mlat=${latLng[0]}&mlon=${latLng[1]}#map=17/${latLng[0]}/${latLng[1]}">
+               Abrir no OpenStreetMap
+            </a>
+          </div>`;
+
+        L.marker(latLng, { icon: coloredMarker() }).addTo(markersLayer).bindPopup(popup);
+        count++;
+      });
+
+      if (count === 0) {
+        $status.textContent = 'Não encontrei lugares dessas categorias nesta cidade. Tente marcar mais filtros ou outra cidade.';
+      } else {
+        $status.textContent = `Encontrados ${count} lugar(es). Clique nos marcadores para detalhes.`;
+      }
+    });
+  </script>
+</body>
+</html>
